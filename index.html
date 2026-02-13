@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:'Poppins',sans-serif;
+background: linear-gradient(135deg,#ffe6f0,#ffc0cb,#ffd6e8);
+overflow-x:hidden;
+text-align:center;
+color:#c2185b;
+}
+
+.page{
+display:none;
+min-height:100vh;
+padding:30px 20px;
+animation: fadeIn 1s ease;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:28px;
+color:#d81b60;
+}
+
+input{
+padding:12px;
+border-radius:25px;
+border:none;
+width:70%;
+margin-top:20px;
+font-size:16px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+button{
+background:#ff4d88;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+font-size:16px;
+margin-top:25px;
+box-shadow:0 5px 15px rgba(255,0,100,0.3);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+img{
+max-width:90%;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.gifts{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+}
+
+.gift{
+font-size:45px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.gift:hover{
+transform:scale(1.3);
+}
+
+.popup{
+margin-top:20px;
+font-size:18px;
+font-weight:500;
+}
+
+.rose{
+font-size:50px;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #ff6699;}
+to{ text-shadow:0 0 30px #ff0066;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.heart{
+position:fixed;
+color:#ff4d88;
+font-size:20px;
+animation: float 3s linear forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-600px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+<div class="page active" id="passwordPage">
+<h1>Enter Our Secret Password 💗</h1>
+<input type="password" id="passwordInput" placeholder="Enter password">
+<br>
+<button onclick="checkPassword()">Unlock 💖</button>
+<p id="errorMsg" style="color:red;"></p>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h1>FOR MY VALENTINE!</h1>
+<p style="font-size:30px;">🌹</p>
+<button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<img src="https://i.postimg.cc/W3j1FyqK/IMG-20260116-143613.jpg">
+<p style="font-size:18px; margin-top:20px;">
+My love, every single day with you feels like the most beautiful dream I never want to wake up from. 
+You are my safe place, my biggest blessing, my sweetest comfort and my happiest thought. 
+The way you care, the way you smile, the way you love me so purely makes my heart melt again and again. 
+No matter what happens in this world, I promise to stand beside you, hold your hand and choose you every single day. 
+You are my forever, my always, my home. 💕
+</p>
+<h3>I LOVE YOU SOO MUCHHH ❤</h3>
+<button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>HERE'S SOME CUTE LITTLE GIFTIES FOR YOUW</h1>
+
+<div class="gifts">
+<div class="gift" onclick="showGift(1)">🎁</div>
+<div class="gift" onclick="showGift(2)">🎁</div>
+<div class="gift" onclick="showGift(3)">🎁</div>
+</div>
+
+<div class="popup" id="giftText"></div>
+
+<button onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>WILL YOU BE MY VALENTINE FOREVER BABY? ❤</h1>
+<button onclick="sayYes()">YES 💍</button>
+<button onclick="sayNo()">NO</button>
+<p id="finalMsg" style="margin-top:20px;font-size:18px;"></p>
+</div>
+
+<script>
+function checkPassword(){
+let password=document.getElementById('passwordInput').value;
+if(password==="200724"){
+document.getElementById('passwordPage').classList.remove('active');
+document.getElementById('page1').classList.add('active');
+}else{
+document.getElementById('errorMsg').innerHTML="Wrong password baby 🥺 Try again 💔";
+}
+}
+
+function nextPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+page).classList.add('active');
+}
+
+function createHeart(){
+const heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='❤';
+heart.style.left=Math.random()*100+'vw';
+heart.style.bottom='0px';
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+}
+
+setInterval(createHeart,800);
+
+function showGift(num){
+let text=document.getElementById('giftText');
+if(num==1){
+text.innerHTML="I promise to always protect your heart and love you endlessly 💖";
+}
+if(num==2){
+text.innerHTML="<div class='rose'>🌹 I LOVE YOU 🌹</div><img src='https://i.postimg.cc/SQYmQqPc/Snapchat-860305104.jpg'><p>We will have each other's side forever love 🫂</p>";
+}
+if(num==3){
+text.innerHTML="No matter what life brings, I choose you again and again forever 💞";
+}
+}
+
+function sayYes(){
+document.getElementById('finalMsg').innerHTML="Yayyyyy you're my valentine forever 🫂❤💍";
+for(let i=0;i<20;i++){
+setTimeout(createHeart,i*200);
+}
+}
+
+function sayNo(){
+document.getElementById('finalMsg').innerHTML="Hehe no option baby 😌 you’re stuck with me forever 💖";
+}
+</script>
+
+</body>
+</html>
